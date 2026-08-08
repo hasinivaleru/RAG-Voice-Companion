@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Voice RAG Companion</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h1>🎧 Voice RAG Companion</h1>
+
+        <p class="subtitle">
+            Lecture Transcription
+        </p>
+
+
+        <div class="card">
+
+            <h2>📁 Upload Lecture</h2>
+
+            <input
+                type="file"
+                id="audioFile"
+                accept="audio/*"
+            >
+
+            <br><br>
+
+            <button type="button" id="uploadButton">
+                Upload & Transcribe
+            </button>
+
+        </div>
+
+
+        <div class="or">
+            OR
+        </div>
+
+
+        <div class="card">
+
+            <h2>🎤 Record Lecture</h2>
+
+            <button id="startButton">
+                Start Recording
+            </button>
+
+            <button id="stopButton" disabled>
+                Stop Recording
+            </button>
+
+            <p id="recordingStatus">
+                Not recording
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>📝 Lecture Transcript</h2>
+
+            <div id="transcript">
+
+                Your transcript will appear here...
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

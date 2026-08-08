@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #f4f6f8;
+
+    min-height: 100vh;
+
+    padding: 40px 20px;
+
+}
+
+
+.container {
+
+    max-width: 800px;
+
+    margin: auto;
+
+}
+
+
+h1 {
+
+    text-align: center;
+
+    margin-bottom: 10px;
+
+}
+
+
+.subtitle {
+
+    text-align: center;
+
+    color: #666;
+
+    margin-bottom: 30px;
+
+}
+
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+
+}
+
+
+.card h2 {
+
+    margin-bottom: 20px;
+
+}
+
+
+input[type="file"] {
+
+    margin-bottom: 15px;
+
+}
+
+
+button {
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    margin-right: 10px;
+
+}
+
+
+#uploadButton {
+
+    background: #222;
+
+    color: white;
+
+}
+
+
+#startButton {
+
+    background: #222;
+
+    color: white;
+
+}
+
+
+#stopButton {
+
+    background: #ccc;
+
+}
+
+
+#stopButton:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+.or {
+
+    text-align: center;
+
+    margin: 20px;
+
+    font-weight: bold;
+
+    color: #777;
+
+}
+
+
+#recordingStatus {
+
+    margin-top: 15px;
+
+    color: #666;
+
+}
+
+
+#transcript {
+
+    background: #f7f7f7;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    min-height: 150px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+}
