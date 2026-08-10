@@ -3,6 +3,15 @@ from flask_cors import CORS
 
 from faster_whisper import WhisperModel
 
+from chunker import semantic_chunk_text
+
+from retriever import (
+    create_chunk_embeddings,
+    retrieve_chunks
+)
+
+from llm import generate_answer
+
 import os
 
 
@@ -13,6 +22,15 @@ import os
 app = Flask(__name__)
 
 CORS(app)
+
+
+# --------------------------------------------------
+# IN-MEMORY STORE FOR CHUNKS AND EMBEDDINGS
+# --------------------------------------------------
+
+chunks = []
+
+chunk_embeddings = None
 
 
 # --------------------------------------------------
@@ -57,6 +75,9 @@ def home():
 def upload_audio():
 
     try:
+
+        global chunks
+        global chunk_embeddings
 
         # Check whether an audio file was sent
 
@@ -134,6 +155,18 @@ def upload_audio():
 
 
         # --------------------------------------------------
+        # SEMANTIC CHUNKING
+        # --------------------------------------------------
+
+        chunks = semantic_chunk_text(transcript)
+
+        chunk_embeddings = create_chunk_embeddings(chunks)
+
+
+        print("Chunks created:", len(chunks))
+
+
+        # --------------------------------------------------
         # SEND TRANSCRIPT BACK TO WEBSITE
         # --------------------------------------------------
 
@@ -157,6 +190,83 @@ def upload_audio():
 
             "error": str(e)
 
+        }), 500
+
+
+# --------------------------------------------------
+# ASK A QUESTION (RETRIEVAL)
+# --------------------------------------------------
+
+@app.route("/ask", methods=["POST"])
+def ask_question():
+
+    try:
+
+        global chunks
+        global chunk_embeddings
+
+        data = request.get_json()
+
+        question = data.get("question")
+
+
+        if not question:
+
+            return jsonify({
+                "error": "No question provided."
+            }), 400
+
+
+        if not chunks or chunk_embeddings is None:
+
+            return jsonify({
+                "error": "No transcript has been uploaded yet."
+            }), 400
+
+
+        results = retrieve_chunks(
+
+            question,
+
+            chunks,
+
+            chunk_embeddings,
+
+            top_k=3
+
+        )
+
+
+        # -----------------------------------------
+        # GENERATION
+        # -----------------------------------------
+
+        answer = generate_answer(
+
+            question,
+
+            results
+
+        )
+
+
+        return jsonify({
+
+            "question": question,
+
+            "answer": answer,
+
+            "results": results
+
+        })
+
+
+    except Exception as e:
+
+        print("ERROR:", str(e))
+
+        return jsonify({
+            "error": str(e)
         }), 500
 
 

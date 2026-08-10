@@ -164,3 +164,48 @@ button {
     white-space: pre-wrap;
 
 }
+
+
+#questionInput {
+
+    width: 100%;
+
+    padding: 12px 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    margin-bottom: 15px;
+
+}
+
+
+#askButton {
+
+    background: #222;
+
+    color: white;
+
+}
+
+
+#answers {
+
+    background: #f7f7f7;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    min-height: 100px;
+
+    margin-top: 15px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+}

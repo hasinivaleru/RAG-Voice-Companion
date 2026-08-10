@@ -1,0 +1,10 @@
+# Environment variables (secrets)
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+venv/
+*.egg-info/
